@@ -1,0 +1,27 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: smartclinic
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: smartclinic
+  template:
+    metadata:
+      labels:
+        app: smartclinic
+    spec:
+      containers:
+        - name: smartclinic
+          image: smartclinic:v2
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          env:
+            - name: APP_ENV
+              valueFrom:
+                configMapKeyRef:
+                  name: smartclinic-config
+                  key: APP_ENV
